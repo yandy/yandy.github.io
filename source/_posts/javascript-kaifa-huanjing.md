@@ -15,79 +15,75 @@ tags:
 
 ## 2. Windows
 
-### 2.1. fnm
+### 2.1 pnpm
 
-<!-- more -->
+#### 安装
 
 ```pwsh
-# 安装
-# https://github.com/Schniz/fnm?tab=readme-ov-file#installation
-winget install -e --id Schniz.fnm
-# or using cargo if you have rust installed
-# cargo install fnm
+irm https://get.pnpm.io/ps1 | iex
+```
 
+#### 配置
+
+```pwsh
+pnpm config set registry https://registry.npmmirror.com/
+pnpm config set --json tools '{"node":{"channels":{"release":"https://npmmirror.com/mirrors/node/"}}}'
+```
+
+### 2.2 node/npm
+
+```pwsh
+pnpm runtime set node lts -g
+pnpm add -g npm
+npm config set registry https://registry.npmmirror.com
+```
+
+### 2.3 electron
+
+```pwsh
 # 更新 $PROFILE
 Add-Content -Path $PROFILE -Value @'
-# fnm
-$env:FNM_NODE_DIST_MIRROR = "https://mirrors.aliyun.com/nodejs-release/"
-fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
+# electron
 $env:ELECTRON_MIRROR = "https://npmmirror.com/mirrors/electron/"
 
 '@
 ```
 
-### 2.2. nodejs
-
-```pwsh
-
-# 安装 node (open in a new terminal tab)
-fnm use --install-if-missing 26
-
-# 设置 npm 源
-npm config set registry https://registry.npmmirror.com
-
-# 安装 pnpm
-npm install -g pnpm@latest
-```
-
 ## 3. Linux/WSL
 
-### 3.1. fnm
+### 3.1 pnpm
 
 #### 安装
+
 ```sh
-curl -fsSL https://fnm.vercel.app/install | bash
+curl -fsSL https://get.pnpm.io | sh -
 ```
 
-#### 设置国内源
+#### 配置
 
-**for bash**
+```sh
+pnpm config set registry https://registry.npmmirror.com/
+pnpm config set --json tools '{"node":{"channels":{"release":"https://npmmirror.com/mirrors/node/"}}}'
+```
+
+### 3.2 node/npm
+
+```sh
+pnpm runtime set node lts -g
+pnpm add -g npm
+npm config set registry https://registry.npmmirror.com
+```
+
+### 3.3 electron
 
 `$HOME/.bashrc`
 
 ```bash
-export FNM_NODE_DIST_MIRROR="https://mirrors.aliyun.com/nodejs-release/"
 export ELECTRON_MIRROR="https://npmmirror.com/mirrors/electron/"
 ```
 
-**for fish**
+`$HOME/.config/fish/conf.d/electron.fish`
 
-`$HOME/.config/fish/conf.d/fnm.fish`
-
-```sh
-set -x FNM_NODE_DIST_MIRROR "https://mirrors.aliyun.com/nodejs-release/"
+```fish
 set -x ELECTRON_MIRROR "https://npmmirror.com/mirrors/electron/"
-```
-
-### 3.2 nodejs
-
-```sh
-# 安装 node (open in a new terminal tab)
-fnm use --install-if-missing 26
-
-# 设置 npm 源
-npm config set registry https://registry.npmmirror.com
-
-# 安装 pnpm
-npm install -g pnpm@latest
 ```
