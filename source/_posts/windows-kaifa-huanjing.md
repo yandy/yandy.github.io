@@ -23,7 +23,7 @@ tags:
 
 ```pwsh
 # 安装 powershell
-winget install --id Microsoft.PowerShell --source winget
+winget install --id Microsoft.PowerShell -e --source winget
 
 # 进入 pwsh
 pwsh

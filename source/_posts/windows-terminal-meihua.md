@@ -22,7 +22,7 @@ tags:
 
 ```pwsh
 # 安装
-winget install JanDeDobbeleer.OhMyPosh -s winget
+winget install --id JanDeDobbeleer.OhMyPosh -e --source winget
 
 # [如果]powershell执行策略不对，设置执行策略为只有远程脚本需要签名，也就是本地脚本不需要签名
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser

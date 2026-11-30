@@ -26,7 +26,7 @@ sudo dnf install git-all
 #### Windows
 
 ```pwsh
-winget install Git.Git
+winget install --id Git.Git -e --source winget
 ```
 
 <!-- more -->
