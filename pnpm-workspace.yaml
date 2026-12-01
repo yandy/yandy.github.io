@@ -1,0 +1,5 @@
+# pnpm 配置（本项目不是 workspace，此文件仅用于存放 pnpm 设置）
+# pnpm 12 起只有列在 allowBuilds 里的依赖才允许执行安装期构建脚本
+allowBuilds:
+  # hexo-util 的 postinstall 生成 highlight 别名数据，需要执行
+  hexo-util: true
