@@ -180,6 +180,7 @@ set -x XMODIFIERS "@im=fcitx"
 # install clash verge rev
 
 paru -S clash-verge-rev-bin
+sudo ufw allow in on Meta
 ```
 
 ## 5. 常用工具
