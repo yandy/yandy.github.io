@@ -2,7 +2,10 @@
   "name": "hexo-site",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "npm@11.12.1",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "build": "hexo generate",
     "clean": "hexo clean",

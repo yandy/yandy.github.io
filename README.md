@@ -10,13 +10,13 @@
 #### 0. 安装依赖
 
 ```sh
-npm install
+pnpm install
 ```
 
 #### 1. 创建新文章或页面
 
 ```sh
-npx hexo new [layout] <title>
+pnpm hexo new [layout] <title>
 ```
 
 `layout` 包含 `post`、`page` 和 `draft`，默认为 `post`
@@ -26,7 +26,7 @@ npx hexo new [layout] <title>
 对于 `draft`，完成编写以后，可以发布为 `post`
 
 ```sh
-npx hexo publish <title>
+pnpm hexo publish <title>
 ```
 
 #### 3. 本地预览服务
@@ -34,22 +34,23 @@ npx hexo publish <title>
 可以启动一个本地服务器，预览网站效果
 
 ```sh
-npm run server
+pnpm server
 ```
 
 #### 4. 构建静态网站
 
 ```sh
-npm run build
+pnpm build
 ```
 
 #### 5. 测试
 
 ```sh
 # 测试特定浏览器（如 Chromium）
-npx playwright install --with-deps chromium
-npx playwright test --project=chromium
+pnpm playwright install --with-deps chromium
+pnpm test --project=chromium
 
 # 测试所有浏览器
-npx playwright test
+pnpm playwright install --with-deps
+pnpm test
 ```
