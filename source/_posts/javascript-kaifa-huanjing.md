@@ -30,6 +30,8 @@ pnpm config set registry https://registry.npmmirror.com/
 pnpm config set --json tools '{\"node\":{\"channels\":{\"release\":\"https://npmmirror.com/mirrors/node/\"}}}'
 ```
 
+<!-- more -->
+
 ### 2.2 node/npm
 
 ```pwsh

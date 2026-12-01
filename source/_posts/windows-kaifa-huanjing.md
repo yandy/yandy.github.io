@@ -10,24 +10,13 @@ tags:
 
 ## 1. 基础工具
 
-### 1.1. 网络工具
+### 1.1. Shell
 
-[Clash Verge](https://clashverge.net/)
+在应用商店安装 [`Windows Terminal`](https://apps.microsoft.com/detail/9N0DX20HK701?hl=zh-cn&gl=CN&ocid=pdpshare) 和 [`PowerShell`](https://apps.microsoft.com/detail/9MZ1SNWT0N5D?hl=zh-hans&gl=CN&ocid=pdpshare)
 
-### 1.2. IDE
-
-- 下载并安装 [VSCode](https://code.visualstudio.com/) 或者通过 Microsoft Store
-- 登录微软账号，开启[配置同步](https://code.visualstudio.com/docs/editor/settings-sync)，注意配置不同步 `UI状态`
-
-### 1.3. Powershell
+#### 配置 `Powershell`
 
 ```pwsh
-# 安装 powershell
-winget install --id Microsoft.PowerShell -e --source winget
-
-# 进入 pwsh
-pwsh
-
 # 创建 profile
 New-Item -Path $PROFILE -Type File -Force
 
@@ -37,20 +26,23 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 <!-- more -->
 
-### 1.4. WSL(Windows Subsystem for Linux)
+#### 配置 `Windows Terminal的`
 
-[安装 WSL](./wsl-kaifa-huanjing.md)
+见[美化 Windows Terminal](./windows-terminal-meihua.md)
 
-### 1.5. Windows Terminal
+### 1.2. 网络工具
 
-Windows Terminal的[美化](./windows-terminal-meihua.md)
+[Clash Verge](https://clashverge.net/)
 
+### 1.3. Vscodium
 
-### 1.6. Docker Desktop
+安装
 
-下载并安装 [Docker Desktop](https://docs.docker.com/desktop/)
+```pwsh
+winget install --id VSCodium.VSCodium -e --source winget
+```
 
-### 1.7. Git
+### 1.4. Git
 
 安装和配置:
 
@@ -62,6 +54,9 @@ winget install --id Git.Git -e --source winget
 git config --global user.name "Michael Ding"
 git config --global user.email "yandy.ding@gmail.com"
 git config --global core.symlinks true
+
+winget install --id GitHub.cli -e --source winget
+gh auth login
 ```
 
 自动补全：
@@ -74,11 +69,10 @@ Install-Module -Name posh-git -Repository PSGallery -Scope CurrentUser
 Add-Content -Path $PROFILE -Value @'
 # posh-git
 Import-Module -Name posh-git
-
 '@
 ```
 
-### 1.8. 7-zip
+### 1.6. 7-zip
 
 安装 [7-zip](https://sparanoid.com/lab/7z/)
 
@@ -86,17 +80,9 @@ Import-Module -Name posh-git
 winget install --id 7zip.7zip -e --source winget
 ```
 
-### 1.9. Custom Cmdline
+### 1.7. WSL(Windows Subsystem for Linux) [可选]
 
-```pwsh
-mkdir "$HOME\AppData\Local\CmdTools"
-
-Add-Content -Path $PROFILE -Value @'
-# cmdline tools
-$env:PATH = "$HOME\AppData\Local\CmdTools;$env:PATH"
-
-'@
-```
+[安装 WSL](./wsl-kaifa-huanjing.md)
 
 ## 2. Language
 
