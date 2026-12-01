@@ -61,16 +61,19 @@ sudo pacman -S qemu-full virt-manager swtpm
 
 ### 2.1. 防火墙后端配置
 
-CachyOS（以及现代的 Arch Linux）默认使用 **nftables** 作为防火墙子系统。libvirt 从 9.x 版本开始原生支持 `nftables` 后端，但如果你开启了 **ufw** 且默认策略为 `deny (incoming)`，nftables 后端的规则与 ufw 规则会分属不同的 nft 表，UFW 的 DROP 策略可能先于 libvirt 的 ACCEPT 命中，导致虚拟机 DHCP 请求被拦截。
-
-**推荐显式指定为 iptables 后端**，让 libvirt 将规则直接写入 iptables filter 表，自动排在 ufw 策略之前：
+CachyOS 默认让 libvirt 走 **nftables** 后端。如果宿主机还开着 **ufw**（默认策略 `deny (incoming)`），虚拟机会拿不到 IP、也上不了网。把它显式改成 **iptables** 后端即可：
 
 ```bash
-# 指定 libvirt 使用 iptables 后端
+# 指定 libvirt 使用 iptables 后端（network.conf 里已有这行则跳过）
 echo 'firewall_backend = "iptables"' | sudo tee -a /etc/libvirt/network.conf
+
+# 重启服务，让 libvirt 按新后端重建规则
+sudo systemctl restart libvirtd
 ```
 
-> **原理**：切换为 iptables 后端后，libvirt 将虚拟网络的 ACCEPT/DNAT 规则直接插入 `filter` 表和 `nat` 表的 INPUT / FORWARD / POSTROUTING 链顶部，在 ufw 的 DROP 之前命中。而原生 nftables 后端在独立的 `libvirt_network` 表中管理规则，与 ufw 的 `filter` 表存在优先级竞争。
+> Arch 的 `iptables` 包本身就是 nft 接口版本（`iptables-nft`），所以这**不是**退回 legacy 后端，只是让 libvirt 和 ufw 的规则写进同一张表、同一条链。
+>
+> 想了解具体原因，见 [Q: 虚拟机无法上网？](#Q-虚拟机无法上网？) 末尾的原理说明。
 
 ### 2.2. 将当前用户加入 libvirt 组
 
@@ -97,11 +100,16 @@ sudo virsh net-autostart default
 sudo ufw route allow from 192.168.122.0/24
 ```
 
-如果你在 2.1 中已将 libvirt 切换为 iptables 后端，则**无需下述操作**。
+若已按 2.1 切到 iptables 后端，libvirt 会把 DHCP/DNS 的放行规则直接写进 INPUT 链，**无需下述操作**；只有留在 nftables 后端时才需要。
 
 ```bash
 # 放行 virbr0 入站流量（VM 获取 IP，DHCP/DNS）
 sudo ufw allow in on virbr0
+
+# 或者更收敛，只放行 53/67（注意 DHCP DISCOVER 是广播包，
+# 不能用 from 192.168.122.0/24 限定源，必须按入接口匹配）
+sudo ufw allow in on virbr0 to any port 67 proto udp
+sudo ufw allow in on virbr0 to any port 53
 ```
 
 > 如果你使用 `firewalld`，libvirt 会自动添加相关规则，一般无需手动配置。
@@ -284,14 +292,25 @@ sudo virsh net-list --all
 sudo virsh net-start default
 ```
 
-如果网络已启动但仍不通，最常见的原因是 **ufw + nftables 后端冲突**：libvirt 的 nftables 规则与 ufw 的 filter 表不在同一个表内，ufw 的 DROP 策略可能先于 libvirt 的 ACCEPT 命中，导致 DHCP 请求被拦截。
+如果网络已启动但仍不通，最常见的原因是 **ufw 与 libvirt 的 nftables 后端冲突**：虚拟机的 DHCP 请求被 ufw 的 DROP 吃掉，于是拿不到 IP，自然也上不了网。
 
-**解决方案**：在 `/etc/libvirt/network.conf` 中设置 `firewall_backend = "iptables"`（详见 [2.1 防火墙后端配置](#21-防火墙后端配置)），重启 libvirtd 即可。
+**解决方案**：按 [2.1 防火墙后端配置](#2-1-防火墙后端配置) 把 `firewall_backend` 改成 `iptables`，然后重建默认网络：
 
 ```bash
 sudo systemctl restart libvirtd
 sudo virsh net-destroy default && sudo virsh net-start default
 ```
+
+如果不想动后端，也可以留在 nftables 上，改为在 ufw 里单独放行 virbr0 的 DHCP/DNS（见 [2.4 防火墙配置](#2-4-防火墙配置)）。
+
+**为什么两者会冲突**（不关心原理可以跳过）
+
+- libvirt 从 **10.4.0** 起为虚拟网络提供原生 `nftables` 后端，而且默认构建是优先 nftables（`firewall_backend_priority = ['nftables', 'iptables']`）：只要装了 `nft` 就会自动走这条路，所以新装系统很容易撞上。
+- 这个后端只建两条 base chain：`forward`（`priority 0`）和 `nat` 的 `postrouting`（`priority 100`），**完全不创建 input 链**。主机侧 DHCP/DNS/TFTP 的放行规则被 `VIR_NFTABLES_INCLUDE_HOST_RULES` 这个从未定义的宏包着（源码注释就写着「input/output 表当前不使用」），因此 guest → 宿主机的 DHCP 请求没有任何 libvirt 规则覆盖。
+- 就算补上 input 链，也**不能靠调优先级解决**：同 hook、同 priority 的多张 base chain 评估顺序没有保证，而且一张表里的 `accept` **不会短路**其它表，ufw 表里的 DROP 照样生效。
+- 所以唯一的靠谱做法是让双方共用同一条链：Arch 的 `iptables` 就是 `iptables-nft`，libvirt 的 iptables 后端把 ACCEPT 规则用 `-I` 插到 `table ip filter` 的 INPUT 链首、DNAT 放进 `nat` 表的 POSTROUTING，顺序完全确定，必然先于 ufw 的策略命中。
+
+该问题在上游也有报告：[libvirt#644](https://gitlab.com/libvirt/libvirt/-/issues/644)。
 
 ### Q: 虚拟机性能差，感觉卡顿？
 
