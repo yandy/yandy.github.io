@@ -55,7 +55,7 @@ test.describe('Inter-Post Markdown Link Resolution', () => {
 
 		const terminalLink = page.locator('a[href="/2024/11/02/windows-terminal-meihua/"]');
 		await expect(terminalLink.first()).toBeVisible();
-		await expect(terminalLink.first()).toHaveText('美化');
+		await expect(terminalLink.first()).toHaveText('美化 Windows Terminal');
 
 		const cppLink = page.locator('a[href="/2024/10/15/cpp-kaifa-huanjing/"]');
 		await expect(cppLink.first()).toBeVisible();
