@@ -31,7 +31,6 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 Add-Content -Path $PROFILE -Value @'
 # oh-my-posh
 oh-my-posh init pwsh | Invoke-Expression
-
 '@
 ```
 
@@ -44,7 +43,6 @@ curl -s https://ohmyposh.dev/install.sh | bash -s
 
 # 配置 ~/.bashrc
 cat >> ~/.bashrc <<- 'EOM'
-
 # oh-my-posh
 eval "$(oh-my-posh init bash)"
 EOM

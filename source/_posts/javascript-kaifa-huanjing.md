@@ -47,7 +47,6 @@ npm config set registry https://registry.npmmirror.com
 Add-Content -Path $PROFILE -Value @'
 # electron
 $env:ELECTRON_MIRROR = "https://npmmirror.com/mirrors/electron/"
-
 '@
 ```
 

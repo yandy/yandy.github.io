@@ -21,8 +21,7 @@ tags:
 
 ```pwsh
 # Install uv
-$env:UV_DOWNLOAD_URL = "https://mirrors.ustc.edu.cn/github-release/astral-sh/uv/LatestRelease/"
-powershell -ExecutionPolicy ByPass -c "irm https://mirrors.ustc.edu.cn/github-release/astral-sh/uv/LatestRelease/uv-installer.ps1 | iex"
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 
 # Upgrading uv
 uv self update
@@ -32,8 +31,6 @@ Add-Content -Path $PROFILE -Value @'
 # uv
 (& uv generate-shell-completion powershell) | Out-String | Invoke-Expression
 $env:UV_PYTHON_INSTALL_MIRROR = "https://mirrors.ustc.edu.cn/github-release/astral-sh/python-build-standalone/"
-$env:UV_DOWNLOAD_URL = "https://mirrors.ustc.edu.cn/github-release/astral-sh/uv/LatestRelease/"
-
 '@
 ```
 
@@ -46,7 +43,7 @@ $env:UV_DOWNLOAD_URL = "https://mirrors.ustc.edu.cn/github-release/astral-sh/uv/
 uv python list
 
 # install a Python version
-uv python install 3.12
+uv python install 3.14
 
 # set uv pip install mirror
 Add-Content -Path $env:APPDATA\uv\uv.toml -Value @'
@@ -81,7 +78,6 @@ EOM
 cat >> ~/.bashrc <<- 'EOM'
 # uv
 export UV_PYTHON_INSTALL_MIRROR=https://mirrors.ustc.edu.cn/github-release/astral-sh/python-build-standalone/
-export UV_DOWNLOAD_URL=https://mirrors.ustc.edu.cn/github-release/astral-sh/uv/LatestRelease/
 EOM
 ```
 **fish**
@@ -90,7 +86,6 @@ EOM
 
 ```fish
 set -x UV_PYTHON_INSTALL_MIRROR "https://mirrors.ustc.edu.cn/github-release/astral-sh/python-build-standalone/"
-set -x UV_DOWNLOAD_URL "https://mirrors.ustc.edu.cn/github-release/astral-sh/uv/LatestRelease/"
 ```
 
 #### 安装
@@ -112,5 +107,5 @@ uv self update
 uv python list
 
 # install a Python version
-uv python install 3.12
+uv python install 3.14
 ```
