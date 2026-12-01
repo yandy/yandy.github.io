@@ -27,7 +27,7 @@ irm https://get.pnpm.io/ps1 | iex
 
 ```pwsh
 pnpm config set registry https://registry.npmmirror.com/
-pnpm config set --json tools '{"node":{"channels":{"release":"https://npmmirror.com/mirrors/node/"}}}'
+pnpm config set --json tools '{\"node\":{\"channels\":{\"release\":\"https://npmmirror.com/mirrors/node/\"}}}'
 ```
 
 ### 2.2 node/npm
