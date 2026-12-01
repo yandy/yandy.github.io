@@ -180,7 +180,8 @@ set -x XMODIFIERS "@im=fcitx"
 # install clash verge rev
 
 paru -S clash-verge-rev-bin
-sudo ufw allow in on Meta
+# 如果使用 clash tun 模式，虚拟网卡名为 Meta，还需要在防火墙放行
+sudo ufw allow in on Meta  # ifconfig 查看虚拟网卡名
 ```
 
 ## 5. 常用工具
