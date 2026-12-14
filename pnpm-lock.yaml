@@ -218,9 +218,6 @@ importers:
       hexo-server:
         specifier: ^3.0.0
         version: 3.0.0
-      playwright:
-        specifier: ^1.65.1
-        version: 1.65.1
 
 packages:
 
