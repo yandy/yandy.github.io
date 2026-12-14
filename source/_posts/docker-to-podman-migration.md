@@ -292,3 +292,9 @@ sudo pacman -S podman-docker
 整个迁移过程的核心时间花在检查前提条件和搬镜像上，实际操作不超过 20 分钟。迁移完后最大的感受是"清爽"——没有后台守护进程占用资源，容器管理直接融入到 systemd 体系中，和 Linux 桌面环境的契合度比 Docker 高了一个档次。
 
 如果你也在考虑把开发机上的容器引擎换成 Podman，希望这份方案对你有帮助。
+
+## 附录
+
+清理使用 `podman build` 时失败的中间layer：
+
+`podman system prune --build -f`
