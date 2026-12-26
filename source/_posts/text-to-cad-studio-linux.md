@@ -35,7 +35,7 @@ cd text-to-cad-studio
 ### 后续更新
 
 ```sh
-cd "$HOME/.local/src/text-to-cad-studio"   # <-- 改成你的存放源码的路径
+cd "/path/to/text-to-cad-studio"   # <-- 改成你的存放源码的路径
 git fetch --depth 1 origin tag '<new tag>' && git switch --detach '<new tag>'
 git fetch --depth 1 origin '<new branch>' && git switch --detach '<new branch>'
 ```

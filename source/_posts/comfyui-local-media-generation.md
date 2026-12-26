@@ -32,8 +32,10 @@ tags:
 
 拉代码、装 PyTorch（按自己的卡选一行）、装依赖，三步（命令都在 `ComfyUI` 目录里执行）：
 
+### 初次下载
+
 ```sh
-git clone --depth 1 --branch v0.43.0 https://github.com/Comfy-Org/ComfyUI.git
+git clone --depth 1 --revision '<tag|branch|完整40位SHA>' https://github.com/Comfy-Org/ComfyUI.git
 cd ComfyUI
 # for nvidia
 uv pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130
@@ -41,6 +43,14 @@ uv pip install torch torchvision torchaudio --extra-index-url https://download.p
 # uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm7.2
 uv pip install -r requirements.txt
 uv pip install -r manager_requirements.txt
+```
+
+### 后续更新
+
+```sh
+cd "/path/to/ComfyUI"   # <-- 改成你的存放源码的路径
+git fetch --depth 1 origin tag '<new tag>' && git switch --detach '<new tag>'
+git fetch --depth 1 origin '<new branch>' && git switch --detach '<new branch>'
 ```
 
 > `manager_requirements.txt` 里只有一个包（`comfyui_manager`），它不在主 requirements 里。不装这一步，界面里就没有 Manager —— 节点安装、模型搜索、缺模型一键下载全都没有，第一次用会很痛苦。
@@ -244,4 +254,3 @@ comfy("download", prompt_id, "--out-dir", "outputs", "--where", "local")
 - 自动化：交给 agent，用 `comfy-cli` 的 `--json` + `workflow slots` / `set-slot` + `run` / `jobs watch`
 - 权重：一个仓库里同一份权重有多档精度（`bf16` / `fp8_scaled` / `int8_convrot` / `w4a8` …），按显存挑一档就够，别全下
 - 速度：turbo 图片分钟级；视频因为体积大、要 offload，慢一个量级
-
