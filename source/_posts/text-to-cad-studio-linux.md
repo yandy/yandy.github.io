@@ -2,7 +2,7 @@
 title: 在 Linux 上从源码运行 text-to-cad Studio
 toc: true
 date: 2026-11-20 17:00:00
-categories: ['最佳实践']
+categories: ['按图索骥']
 tags:
   - linux
   - cad

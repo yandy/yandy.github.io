@@ -2,7 +2,7 @@
 title: OpenClaw 零障碍安装：国内网络完全指南
 toc: true
 date: 2026-05-19 10:34:03
-categories: ['最佳实践']
+categories: ['按图索骥']
 tags:
   - linux
 ---

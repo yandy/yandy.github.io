@@ -2,7 +2,7 @@
 title: OpenCode
 toc: true
 date: 2026-04-30 10:07:50
-categories: ['最佳实践']
+categories: ['按图索骥']
 tags:
   - ai
 ---
