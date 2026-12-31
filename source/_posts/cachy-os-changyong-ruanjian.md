@@ -20,6 +20,7 @@ sudo pacman -Syu cachyos-gaming-meta steam
 
 ```sh
 sudo pacman -S blender kicad freecad
+sudo pacman -S --asdeps kicad-library kicad-library-3d kicad-demos
 ```
 
 <!-- more -->
